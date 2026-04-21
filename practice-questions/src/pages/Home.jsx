@@ -96,13 +96,62 @@ import Trial from "./Trial";
 // 6. Write a simple React component that shows the current date using JavaScript's Date object.
 // Expected Output: Today's date is: YYYY-MM-DD (e.g., Today's date is: 2024-11-12)
 
-const Home = () => {
-  const today = new Date();
-  const formattedDate = `${today.getFullYear()}-${String(
-    today.getMonth() + 1
-  ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+// const Home = () => {
+//   const today = new Date();
+//   const formattedDate = `${today.getFullYear()}-${String(
+//     today.getMonth() + 1
+//   ).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
 
-  return <div>Today's Date is: {formattedDate}</div>;
+//   return <div>Today's Date is: {formattedDate}</div>;
+// };
+
+// export default Home;
+
+// 7. Build a counter component that increases the count by 1 every time a button is clicked.
+
+// const Home = () => {
+//   const [count, setCount] = useState(0);
+
+//   const handleClick = () => {
+//     setCount(count + 1);
+//   };
+//   return (
+//     <div>
+//       <p className="mb-4 mt-4 text-center">Count is: {count}</p>
+//       <button
+//         style={{ backgroundColor: "pink", borderRadius: "20%", padding: "4px" }}
+//         onClick={handleClick}
+//       >
+//         Click Me To Increase Count
+//       </button>
+//     </div>
+//   );
+// };
+
+// export default Home;
+
+// 8. Create a React form with an input field and a submit button that logs the input value to the console.
+
+const Home = () => {
+  const [inputValue, setInputValue] = useState("React");
+
+  const handleSubmit = () => {
+    e.preventDefault();
+    console.log(`Input value: ${inputValue}`);
+  };
+
+  return (
+    <div>
+      <form onSubmit={handleSubmit}>
+        <input
+          type="text"
+          value={inputValue}
+          onChange={(e) => setInputValue(e.target.value)}
+        />
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  );
 };
 
 export default Home;
