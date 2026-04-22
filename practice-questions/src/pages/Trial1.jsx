@@ -1,7 +1,27 @@
-const Trial1 = ({ name }) => {
+// const Trial1 = ({ name }) => {
+//   return (
+//     <div>
+//       <h1>Hello {name}</h1>
+//     </div>
+//   );
+// };
+
+// export default Trial1;
+
+// const Trial1 = ({ img }) => {
+//   return (
+//     <div>
+//       <img src={img} alt="placeholder" />
+//     </div>
+//   );
+// };
+
+// export default Trial1;
+
+const Trial1 = ({ firstName, lastName }) => {
   return (
     <div>
-      <h1>Hello {name}</h1>
+      Full Name: {firstName} {lastName}
     </div>
   );
 };
