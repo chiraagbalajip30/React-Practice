@@ -18,10 +18,20 @@
 
 // export default Trial1;
 
-const Trial1 = ({ firstName, lastName }) => {
+// const Trial1 = ({ firstName, lastName }) => {
+//   return (
+//     <div>
+//       Full Name: {firstName} {lastName}
+//     </div>
+//   );
+// };
+
+// export default Trial1;
+
+const Trial1 = ({ title }) => {
   return (
     <div>
-      Full Name: {firstName} {lastName}
+      <h1>{title}</h1>
     </div>
   );
 };

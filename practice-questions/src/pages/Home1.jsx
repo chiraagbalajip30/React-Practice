@@ -1,5 +1,5 @@
 import Trial1 from "./Trial1";
-import { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 // 1. Create a functional component that displays 'Hello, World!' on the screen.
 
@@ -251,18 +251,147 @@ import { useState } from "react";
 // 15. Write a React component that displays a greeting based on the current hour (e.g., 'Good Morning,' 'Good Afternoon').
 // Output - Good Morning, Good Afternoon, or Good Evening based on the time of day.
 
-const Home1 = () => {
-  const hour = new Date().getHours();
-  let greeting;
+// const Home1 = () => {
+//   const hour = new Date().getHours();
+//   let greeting;
 
-  if (hour < 12) {
-    greeting = "Good Morning";
-  } else if (hour < 18) {
-    greeting = "Good Afternoon";
-  } else {
-    greeting = "Good Evening";
-  }
-  return <div>{greeting}</div>;
+//   if (hour < 12) {
+//     greeting = "Good Morning";
+//   } else if (hour < 18) {
+//     greeting = "Good Afternoon";
+//   } else {
+//     greeting = "Good Evening";
+//   }
+//   return <div>{greeting}</div>;
+// };
+
+// export default Home1;
+
+// ----------------------------------
+// CHATGPT Interview Practice Questions
+
+// 🔥 Counter with Increment / Decrement
+//❓ Question - Create a counter with + and - buttons.
+
+// const Home1 = () => {
+//   const [count, setCount] = useState(0);
+
+//   return (
+//     <div className="p-6 bg-amber-500 text-center">
+//       <h1>{count}</h1>
+//       <button onClick={() => setCount(count + 1)}>+</button>
+//       <button onClick={(prev) => Math.max(0, prev - 1)}>-</button>
+//     </div>
+//   );
+// };
+
+// export default Home1;
+
+// ---------------------------------
+// Normal Website Questions Continued
+
+// 16. 16. Create a component that renders a paragraph with a random color every time a button is clicked.
+
+// Output - The paragraph text color changes to a random color when the button is clicked.
+
+// const RandomColor = () => {
+//   const [color, setColor] = useState("black");
+
+//   const changeColor = () => {
+//     const randomColor = `#${Math.floor(Math.random() * 16777215).toString(16)}`;
+//     setColor(randomColor);
+//   };
+
+//   return (
+//     <div>
+//       <p style={{ color }}>This is random color text.</p>
+//       <button onClick={changeColor}>Change Color</button>
+//     </div>
+//   );
+// };
+
+// export default RandomColor;
+
+// 17. Build a simple React component that takes a hardcoded title prop and displays it in an <h1> tag.
+// Input - title = 'Welcome to React'
+// Output - Welcome to React
+
+// const Home1 = () => {
+//   return (
+//     <div>
+//       <Trial1 title="Welcome to React" />
+//     </div>
+//   );
+// };
+
+// export default Home1;
+
+// 18. Write a component that renders a checkbox and displays 'Checked' or 'Unchecked' based on its state.
+
+// Output - Unchecked (initially), changes to Checked when the checkbox is checked.
+
+// const Home1 = () => {
+//   const [isChecked, setIsChecked] = useState(false);
+
+//   const handleChange = () => {
+//     setIsChecked(!isChecked);
+//   };
+
+//   return (
+//     <div>
+//       <input type="checkbox" onChange={handleChange} />
+//       <p>{isChecked ? "Checked" : "Unchecked"}</p>
+//     </div>
+//   );
+// };
+
+// export default Home1;
+
+// 19. Create a React component that counts how many times a specific key (e.g., 'a') is pressed on the keyboard.
+
+// Output - Key 'a' pressed: 0 (increases each time 'a' is pressed).
+
+// const Home1 = () => {
+//   const [count, setCount] = useState(0);
+
+//   useEffect(() => {
+//     const handleKeyPress = (event) => {
+//       if (event.key === "a" || "A") {
+//         setCount((prevCount) => prevCount + 1);
+//       }
+//     };
+
+//     window.addEventListener("keydown", handleKeyPress);
+
+//     return () => {
+//       window.removeEventListener("keydown", handleKeyPress);
+//     };
+//   }, []);
+
+//   return (
+//     <div>
+//       <p>Key "a" pressed: {count}</p>
+//     </div>
+//   );
+// };
+
+// export default Home1;
+
+// 20. Build a React component that shows or hides text when a button is clicked.
+
+// Output - A button toggles the visibility of 'This is hidden text.'
+
+const ToggleText = () => {
+  const [isVisible, setIsVisible] = useState(false);
+
+  return (
+    <div>
+      <button onClick={() => setIsVisible(!isVisible)}>
+        {isVisible ? "Hide" : "Show"}
+      </button>
+      {isVisible && <p>This is hidden text.</p>}
+    </div>
+  );
 };
 
-export default Home1;
+export default ToggleText;
